@@ -7,7 +7,7 @@ import java.util.Scanner;
 import com.iispl.model.Product;
 import com.iispl.service.ProductService;
 import com.iispl.service.ProductServiceImpl;
-
+//main class
 public class ProductMain {
 	//from service get the dao
 	private static ProductService productService=new ProductServiceImpl();
@@ -34,6 +34,7 @@ public class ProductMain {
 			System.out.println("do you want to continue? y/n");
 			ch=sc.next().charAt(0);
 		}while(ch=='y'||ch=='Y');
+		
 		
 	}
 
