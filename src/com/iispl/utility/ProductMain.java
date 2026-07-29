@@ -15,6 +15,25 @@ public class ProductMain {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
+		char ch;
+		do {
+			System.out.println("1.save product 2.display products 3.get product 4.delete product");
+			int choice=sc.nextInt();
+			sc.nextLine();
+			switch(choice) {
+			case 1:saveProduct(readProduct());
+			break;
+			case 2:listAllProduct();
+			break;
+			case 3:System.out.println("enter product code to be retrived");
+			getProduct(sc.nextLine());
+			break;
+			case 4:System.out.println("enter product code to be deleted");
+			deleteProduct(sc.nextLine());
+			}
+			System.out.println("do you want to continue? y/n");
+			ch=sc.next().charAt(0);
+		}while(ch=='y'||ch=='Y');
 		
 	}
 
