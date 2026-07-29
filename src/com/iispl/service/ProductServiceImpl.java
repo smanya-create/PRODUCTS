@@ -24,7 +24,7 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public Product getProduct(String productCode) {
 		// TODO Auto-generated method stub
-		return null;
+		return productDao.getProduct(productCode);
 	}
 
 	@Override

@@ -25,6 +25,7 @@ public class ProductMain {
 
 	private static void getProduct(String productCode) {
 		// TODO Auto-generated method stub
+		productService.getProduct(productCode);
 	
 
 	}

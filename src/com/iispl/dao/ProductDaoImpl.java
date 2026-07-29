@@ -29,7 +29,35 @@ public class ProductDaoImpl implements ProductDao {
 	@Override
 	public Product getProduct(String productCode) {
 		// TODO Auto-generated method stub
-		return null;
+		 Product product = null;
+		    Connection connection = null;
+		    PreparedStatement prepStmt = null;
+		    String sql = "SELECT * FROM product WHERE productCode = ?";
+
+		    try {
+		        DataSource ds = ConnectionPool.getDataSource();
+		        connection = ds.getConnection();
+
+		        prepStmt = connection.prepareStatement(sql);
+		        prepStmt.setString(1, productCode);
+
+		        ResultSet resultSet = prepStmt.executeQuery();
+
+		        if (resultSet.next()) {
+		            product = new Product(
+		                    resultSet.getString(1),
+		                    resultSet.getString(2),
+		                    resultSet.getString(3),
+		                    resultSet.getDate(4).toLocalDate(),
+		                    resultSet.getDate(5).toLocalDate());
+		        }
+
+		    } catch (Exception e) {
+		        e.printStackTrace();
+		    }
+
+		    return product;
+	
 	}
 
 	@Override
