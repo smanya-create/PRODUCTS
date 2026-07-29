@@ -30,8 +30,8 @@ public class ProductMain {
 	}
 
 	private static void saveProduct(Product product) {
-		// TODO Auto-generated method stub
-	
+		
+		productService.saveProduct(product);
 
 	}
 
@@ -39,6 +39,17 @@ public class ProductMain {
 		// TODO Auto-generated method stub
 	
 	}
-	
+	private static Product readProduct()
+	{
+		System.out.println("enter product code");
+		String productCode=sc.next();
+		System.out.println("enter product name");
+		String productName=sc.next();
+		System.out.println("enter product description");
+		String productDescription=sc.next();
+		LocalDate activationDate=LocalDate.now();
+		LocalDate expiryDate=LocalDate.now().plusMonths(3);
+		return new Product(productCode,productName,productDescription,activationDate,expiryDate);
+	}
 
 }
