@@ -20,6 +20,7 @@ public class ProductMain {
 
 	private static void deleteProduct(String productCode) {
 		// TODO Auto-generated method stub
+		productService.deleteProduct(productCode);
 		
 	}
 
