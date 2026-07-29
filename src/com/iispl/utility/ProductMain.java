@@ -39,6 +39,29 @@ public class ProductMain {
 
 	private static void listAllProduct() {
 		// TODO Auto-generated method stub
+		List<Product> productList = productService.listAllProducts();
+
+	    System.out.printf("%-15s %-20s %-35s %-20s %-20s%n",
+	            "Product Code",
+	            "Product Name",
+	            "Product Description",
+	            "Activation Date",
+	            "Expiry Date");
+
+	    System.out.println("-----------------------------------------------------------------------------------------------");
+
+	    for (Product product : productList) {
+
+	        System.out.printf("%-15s %-20s %-35s %-20s %-20s%n",
+	                product.getProductCode(),
+	                product.getProductName(),
+	                product.getProductDescription(),
+	                product.getActivationDate(),
+	                product.getExpiryDate());
+	    }
+	
+	
+
 	
 	}
 	private static Product readProduct()

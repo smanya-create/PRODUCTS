@@ -18,7 +18,26 @@ public class ProductDaoImpl implements ProductDao {
 	@Override
 	public List<Product> listAllProducts() {
 		// TODO Auto-generated method stub
-		return null;
+		List<Product> productList = new ArrayList<Product>();
+		Connection connection = null;
+		String selectSql = "SELECT * FROM product";
+		PreparedStatement preparedStatement = null;
+		
+		try
+		{
+			DataSource ds = ConnectionPool.getDataSource();
+			connection = ds.getConnection();
+			preparedStatement = connection.prepareStatement(selectSql);
+			ResultSet resultSet = preparedStatement.executeQuery();
+			
+			while(resultSet.next()) {
+				productList.add(new Product(resultSet.getString(1),resultSet.getString(2),resultSet.getString(3),resultSet.getDate(4).toLocalDate(),resultSet.getDate(5).toLocalDate()));
+			}
+		}catch(SQLException e) {
+			e.printStackTrace();
+			
+		}
+		return productList;
 	}
 
 	@Override
