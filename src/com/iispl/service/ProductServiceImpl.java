@@ -30,6 +30,7 @@ public class ProductServiceImpl implements ProductService {
 	@Override
 	public void deleteProduct(String productCode) {
 		// TODO Auto-generated method stub
+		productDao.deleteProduct(productCode);
 		
 	}
 

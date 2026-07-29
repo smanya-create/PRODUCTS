@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,6 +37,24 @@ public class ProductDaoImpl implements ProductDao {
 	public void deleteProduct(String productCode) {
 		// TODO Auto-generated method stub
 		
+		Connection connection = null;
+		String selectSql = "DELETE FROM product Where productCode=?";
+		PreparedStatement prepStmt = null;
+		try {
+			DataSource ds = ConnectionPool.getDataSource();
+			connection = ds.getConnection();
+			prepStmt = connection.prepareStatement(selectSql);
+			prepStmt.setString(1, productCode);
+
+			prepStmt.executeUpdate();
+
+			connection.close();
+		} catch (SQLException e) {
+			e.printStackTrace();
+
+		}
+
+	
 	}
 	
 	
